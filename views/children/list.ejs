@@ -1,0 +1,31 @@
+<h1>Children</h1>
+
+<form method="GET" action="/children" class="search-row">
+  <input type="text" name="q" placeholder="Search by name..." value="<%= q %>">
+  <select name="orphanage_id">
+    <option value="">All Orphanages</option>
+    <% orphanages.forEach(o => { %>
+      <option value="<%= o.id %>" <%= String(orphanageId) === String(o.id) ? 'selected' : '' %>><%= o.name %></option>
+    <% }) %>
+  </select>
+  <button type="submit" class="btn btn-secondary">Filter</button>
+</form>
+
+<% if (children.length === 0) { %>
+  <p class="muted">No children found.</p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Orphanage</th><th>Age</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% children.forEach(c => { %>
+        <tr>
+          <td><%= c.full_name %></td>
+          <td><%= c.orphanage_name %></td>
+          <td><%= c.age || '—' %></td>
+          <td class="capitalize"><%= c.current_status %></td>
+          <td><a href="/children/<%= c.id %>" class="link">View</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

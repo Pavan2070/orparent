@@ -1,0 +1,55 @@
+<h1><%= title %></h1>
+<p class="muted">Orphanage: <strong><%= orphanage.name %></strong></p>
+
+<% if (error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<form method="POST" action="<%= typeof editing !== 'undefined' && editing ? '/children/' + child.id + '/edit' : '/orphanages/' + orphanage.id + '/children/new' %>" class="stack panel">
+  <div class="grid-2">
+    <label>Full Name * <span class="muted small">(internal only)</span>
+      <input type="text" name="full_name" value="<%= child.full_name || '' %>" required>
+    </label>
+    <label>Display Name * <span class="muted small">(shown to donors, e.g. "Anjali K.")</span>
+      <input type="text" name="display_name" value="<%= child.display_name || '' %>" required>
+    </label>
+    <label>Date of Birth
+      <input type="date" name="date_of_birth" value="<%= child.date_of_birth || '' %>">
+    </label>
+    <label>Age
+      <input type="number" name="age" value="<%= child.age || '' %>">
+    </label>
+    <label>Gender
+      <select name="gender">
+        <option value="">—</option>
+        <option value="Female" <%= child.gender === 'Female' ? 'selected' : '' %>>Female</option>
+        <option value="Male" <%= child.gender === 'Male' ? 'selected' : '' %>>Male</option>
+        <option value="Other" <%= child.gender === 'Other' ? 'selected' : '' %>>Other</option>
+      </select>
+    </label>
+    <label>Date of Joining
+      <input type="date" name="date_of_joining" value="<%= child.date_of_joining || '' %>">
+    </label>
+    <label>School Name <span class="muted small">(internal only)</span>
+      <input type="text" name="school_name" value="<%= child.school_name || '' %>">
+    </label>
+    <label>Grade / Level <span class="muted small">(donor-safe)</span>
+      <input type="text" name="grade_level" value="<%= child.grade_level || '' %>" placeholder="e.g. Grade 5">
+    </label>
+    <label>Status
+      <select name="current_status">
+        <option value="active" <%= child.current_status === 'active' ? 'selected' : '' %>>Active</option>
+        <option value="transferred" <%= child.current_status === 'transferred' ? 'selected' : '' %>>Transferred</option>
+        <option value="adopted" <%= child.current_status === 'adopted' ? 'selected' : '' %>>Adopted</option>
+        <option value="left" <%= child.current_status === 'left' ? 'selected' : '' %>>Left</option>
+      </select>
+    </label>
+  </div>
+  <label>Health Notes <span class="muted small">(sensitive — internal only, never shown to donors)</span>
+    <textarea name="health_notes" rows="2"><%= child.health_notes || '' %></textarea>
+  </label>
+  <div class="actions-row">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/orphanages/<%= orphanage.id %>" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>

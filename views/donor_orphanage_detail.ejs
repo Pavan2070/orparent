@@ -1,0 +1,82 @@
+<a href="/dashboard" class="back-link">&larr; Back to My Dashboard</a>
+<h1><%= orphanage.name %></h1>
+<p class="muted"><%= orphanage.location %><% if (orphanage.capacity) { %> · Capacity: <%= orphanage.capacity %><% } %></p>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value">₹<%= totalFunds.toLocaleString('en-IN') %></div>
+    <div class="stat-label">Total Funds Utilised</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= children.length %></div>
+    <div class="stat-label">Children Currently Supported</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>How Funds Were Used</h2>
+  <% if (funds.length === 0) { %>
+    <p class="muted">No fund records yet.</p>
+  <% } else { %>
+    <table class="table">
+      <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Notes</th></tr></thead>
+      <tbody>
+        <% funds.forEach(f => { %>
+          <tr>
+            <td><%= new Date(f.transfer_date).toLocaleDateString() %></td>
+            <td class="capitalize"><%= f.category %></td>
+            <td>₹<%= f.amount.toLocaleString('en-IN') %></td>
+            <td class="muted"><%= f.purpose_notes || '—' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="panel">
+  <h2>Children Supported</h2>
+  <p class="muted small">Names and identifying details are withheld to protect the children's privacy.</p>
+  <% if (children.length === 0) { %>
+    <p class="muted">No active children listed.</p>
+  <% } else { %>
+    <div class="card-grid">
+      <% children.forEach(c => { %>
+        <div class="mini-card">
+          <strong><%= c.display_name %></strong>
+          <div class="muted small"><%= c.age ? c.age + ' yrs' : '' %><% if (c.grade_level) { %> · <%= c.grade_level %><% } %></div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<div class="panel">
+  <h2>Educational Progress Updates</h2>
+  <% if (updates.length === 0) { %>
+    <p class="muted">No updates shared yet.</p>
+  <% } else { %>
+    <ul class="activity-list">
+      <% updates.forEach(u => { %>
+        <li>
+          <span class="activity-action"><%= u.title %></span> — <%= u.display_name %>
+          <div class="muted small"><%= new Date(u.entry_date).toLocaleDateString() %></div>
+          <% if (u.description) { %><p><%= u.description %></p><% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</div>
+
+<div class="panel">
+  <h2>Shared Documents & Photos</h2>
+  <% if (documents.length === 0) { %>
+    <p class="muted">Nothing has been shared yet.</p>
+  <% } else { %>
+    <ul class="doc-list">
+      <% documents.forEach(d => { %>
+        <li><a href="<%= d.file_path %>" target="_blank"><%= d.title %></a> <span class="muted small">(<%= d.doc_type %>)</span></li>
+      <% }) %>
+    </ul>
+  <% } %>
+</div>

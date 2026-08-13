@@ -1,0 +1,153 @@
+<a href="/orphanages" class="back-link">&larr; Back to Orphanages</a>
+
+<div class="page-header">
+  <div>
+    <h1><%= orphanage.name %></h1>
+    <p class="muted"><%= orphanage.location %><% if (orphanage.capacity) { %> · Capacity: <%= orphanage.capacity %><% } %></p>
+  </div>
+  <div class="actions-row">
+    <a href="/orphanages/<%= orphanage.id %>/edit" class="btn btn-secondary">Edit</a>
+    <% if (currentUser.role === 'admin') { %>
+      <form method="POST" action="/orphanages/<%= orphanage.id %>/delete" onsubmit="return confirm('Delete this orphanage and all related records?');">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-value"><%= children.length %></div><div class="stat-label">Children on Record</div></div>
+  <div class="stat-card"><div class="stat-value">₹<%= totalFunds.toLocaleString('en-IN') %></div><div class="stat-label">Total Funds Allocated</div></div>
+  <div class="stat-card"><div class="stat-value"><%= documents.length %></div><div class="stat-label">Documents</div></div>
+</div>
+
+<% if (orphanage.contact_person || orphanage.contact_phone || orphanage.contact_email || orphanage.responsible_staff) { %>
+<div class="panel">
+  <h2>Contact & Staff</h2>
+  <p><% if (orphanage.contact_person) { %><strong>Contact:</strong> <%= orphanage.contact_person %><br><% } %>
+  <% if (orphanage.responsible_staff) { %><strong>Responsible staff:</strong> <%= orphanage.responsible_staff %><br><% } %>
+  <% if (orphanage.contact_phone) { %><strong>Phone:</strong> <%= orphanage.contact_phone %><br><% } %>
+  <% if (orphanage.contact_email) { %><strong>Email:</strong> <%= orphanage.contact_email %><% } %></p>
+  <% if (orphanage.notes) { %><p class="muted"><%= orphanage.notes %></p><% } %>
+</div>
+<% } %>
+
+<div class="panel">
+  <div class="page-header">
+    <h2>Children</h2>
+    <a href="/orphanages/<%= orphanage.id %>/children/new" class="btn btn-primary btn-sm">+ Add Child</a>
+  </div>
+  <% if (children.length === 0) { %>
+    <p class="muted">No children added yet.</p>
+  <% } else { %>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Age</th><th>Status</th><th>Joined</th><th></th></tr></thead>
+      <tbody>
+        <% children.forEach(c => { %>
+          <tr>
+            <td><%= c.full_name %></td>
+            <td><%= c.age || '—' %></td>
+            <td class="capitalize"><%= c.current_status %></td>
+            <td><%= c.date_of_joining ? new Date(c.date_of_joining).toLocaleDateString() : '—' %></td>
+            <td><a href="/children/<%= c.id %>" class="link">View</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="panel">
+  <h2>Funds</h2>
+  <% if (funds.length === 0) { %>
+    <p class="muted">No fund records yet.</p>
+  <% } else { %>
+    <table class="table">
+      <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Notes</th></tr></thead>
+      <tbody>
+        <% funds.forEach(f => { %>
+          <tr>
+            <td><%= new Date(f.transfer_date).toLocaleDateString() %></td>
+            <td class="capitalize"><%= f.category %></td>
+            <td>₹<%= f.amount.toLocaleString('en-IN') %></td>
+            <td class="muted"><%= f.purpose_notes || '—' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <details class="add-form-toggle">
+    <summary class="btn btn-secondary btn-sm">+ Record Fund Transfer</summary>
+    <form method="POST" action="/orphanages/<%= orphanage.id %>/funds/new" class="stack">
+      <div class="grid-2">
+        <label>Amount (₹) *
+          <input type="number" step="0.01" min="0.01" name="amount" required>
+        </label>
+        <label>Category *
+          <select name="category" required>
+            <option value="education">Education</option>
+            <option value="food">Food</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="infrastructure">Infrastructure</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Transfer Date *
+          <input type="date" name="transfer_date" required>
+        </label>
+      </div>
+      <label>Purpose / Notes
+        <input type="text" name="purpose_notes">
+      </label>
+      <button type="submit" class="btn btn-primary">Save Fund Record</button>
+    </form>
+  </details>
+</div>
+
+<div class="panel">
+  <h2>Documents</h2>
+  <% if (documents.length === 0) { %>
+    <p class="muted">No documents uploaded yet.</p>
+  <% } else { %>
+    <ul class="doc-list">
+      <% documents.forEach(d => { %>
+        <li>
+          <a href="<%= d.file_path %>" target="_blank"><%= d.title %></a>
+          <span class="muted small">(<%= d.doc_type %>)</span>
+          <% if (d.is_donor_visible) { %><span class="badge badge-visible">donor-visible</span><% } else { %><span class="badge badge-hidden">internal only</span><% } %>
+          <form method="POST" action="/documents/<%= d.id %>/delete" style="display:inline" onsubmit="return confirm('Delete this document?');">
+            <button type="submit" class="link-btn danger">Delete</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <details class="add-form-toggle">
+    <summary class="btn btn-secondary btn-sm">+ Upload Document</summary>
+    <form method="POST" action="/orphanages/<%= orphanage.id %>/documents/new" enctype="multipart/form-data" class="stack">
+      <div class="grid-2">
+        <label>Title
+          <input type="text" name="title" placeholder="e.g. Q1 utilisation report">
+        </label>
+        <label>Type
+          <select name="doc_type">
+            <option value="report">Report</option>
+            <option value="photo">Photo</option>
+            <option value="receipt">Receipt</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+      </div>
+      <label>File (PDF, image, or Office doc — max 10MB) *
+        <input type="file" name="file" required accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx">
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="is_donor_visible" value="1">
+        Make this visible to donors
+      </label>
+      <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+  </details>
+</div>

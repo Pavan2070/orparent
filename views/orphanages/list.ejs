@@ -1,0 +1,23 @@
+<div class="page-header">
+  <h1>Orphanages</h1>
+  <a href="/orphanages/new" class="btn btn-primary">+ Add Orphanage</a>
+</div>
+
+<form method="GET" action="/orphanages" class="search-row">
+  <input type="text" name="q" placeholder="Search by name or location..." value="<%= q %>">
+  <button type="submit" class="btn btn-secondary">Search</button>
+</form>
+
+<% if (orphanages.length === 0) { %>
+  <p class="muted">No orphanages found.</p>
+<% } else { %>
+  <div class="card-grid">
+    <% orphanages.forEach(o => { %>
+      <a href="/orphanages/<%= o.id %>" class="org-card">
+        <h3><%= o.name %></h3>
+        <p class="muted"><%= o.location %></p>
+        <div class="muted small"><%= o.childCount %> active children<% if (o.capacity) { %> · capacity <%= o.capacity %><% } %></div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>

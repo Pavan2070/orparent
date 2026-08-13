@@ -1,0 +1,10 @@
+node_modules/
+db/orparent.db
+db/orparent.db-journal
+db/orparent.db-wal
+db/orparent.db-shm
+db/sessions.db
+public/uploads/*
+!public/uploads/.gitkeep
+.env
+*.log

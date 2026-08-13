@@ -1,0 +1,50 @@
+<h1>My Dashboard</h1>
+<p class="muted">Thank you for supporting these children. Here's how your generosity is making a difference.</p>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= orphanages.length %></div>
+    <div class="stat-label">Orphanages You Support</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= childCount %></div>
+    <div class="stat-label">Children Supported</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">₹<%= totalFunds.toLocaleString('en-IN') %></div>
+    <div class="stat-label">Total Funds Utilised</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Orphanages</h2>
+  <% if (orphanages.length === 0) { %>
+    <p class="muted">You are not currently linked to any orphanages. Please contact OrParent for details.</p>
+  <% } else { %>
+    <div class="card-grid">
+      <% orphanages.forEach(o => { %>
+        <a href="/my/orphanages/<%= o.id %>" class="org-card">
+          <h3><%= o.name %></h3>
+          <p class="muted"><%= o.location %></p>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<div class="panel">
+  <h2>Recent Updates</h2>
+  <% if (recentUpdates.length === 0) { %>
+    <p class="muted">No updates shared yet.</p>
+  <% } else { %>
+    <ul class="activity-list">
+      <% recentUpdates.forEach(u => { %>
+        <li>
+          <span class="activity-action"><%= u.title %></span> — <%= u.display_name %> (<%= u.orphanage_name %>)
+          <div class="muted small"><%= new Date(u.entry_date).toLocaleDateString() %></div>
+          <% if (u.description) { %><p><%= u.description %></p><% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</div>

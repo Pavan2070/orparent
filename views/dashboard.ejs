@@ -1,0 +1,58 @@
+<h1>Dashboard</h1>
+<p class="muted">Overview across all orphanages supported by OrParent.</p>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= orphanageCount %></div>
+    <div class="stat-label">Orphanages</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value"><%= childCount %></div>
+    <div class="stat-label">Active Children</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">₹<%= totalFunds.toLocaleString('en-IN') %></div>
+    <div class="stat-label">Total Funds Allocated</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="panel">
+    <h2>Funds by Category</h2>
+    <% if (fundsByCategory.length === 0) { %>
+      <p class="muted">No fund records yet.</p>
+    <% } else { %>
+      <table class="table">
+        <thead><tr><th>Category</th><th>Total</th></tr></thead>
+        <tbody>
+          <% fundsByCategory.forEach(f => { %>
+            <tr><td class="capitalize"><%= f.category %></td><td>₹<%= f.total.toLocaleString('en-IN') %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+
+  <div class="panel">
+    <h2>Recent Activity</h2>
+    <% if (recentActivity.length === 0) { %>
+      <p class="muted">No activity recorded yet.</p>
+    <% } else { %>
+      <ul class="activity-list">
+        <% recentActivity.forEach(a => { %>
+          <li>
+            <span class="activity-action"><%= a.action.replace(/_/g,' ') %></span>
+            <span class="muted"> — <%= a.details %></span>
+            <div class="muted small"><%= a.user_name || 'system' %> · <%= new Date(a.created_at).toLocaleString() %></div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</div>
+
+<div class="actions-row">
+  <a href="/orphanages/new" class="btn btn-primary">+ Add Orphanage</a>
+  <a href="/orphanages" class="btn btn-secondary">Manage Orphanages</a>
+  <a href="/children" class="btn btn-secondary">Manage Children</a>
+</div>

@@ -1,0 +1,62 @@
+<a href="/orphanages/<%= child.orphanage_id %>" class="back-link">&larr; Back to <%= child.orphanage_name %></a>
+
+<div class="page-header">
+  <div>
+    <h1><%= child.full_name %> <span class="muted">(<%= child.display_name %>)</span></h1>
+    <p class="muted"><%= child.orphanage_name %> · <span class="capitalize"><%= child.current_status %></span></p>
+  </div>
+  <a href="/children/<%= child.id %>/edit" class="btn btn-secondary">Edit</a>
+</div>
+
+<div class="panel">
+  <h2>Details</h2>
+  <table class="kv-table">
+    <tr><td>Age</td><td><%= child.age || '—' %></td></tr>
+    <tr><td>Date of Birth</td><td><%= child.date_of_birth ? new Date(child.date_of_birth).toLocaleDateString() : '—' %></td></tr>
+    <tr><td>Gender</td><td><%= child.gender || '—' %></td></tr>
+    <tr><td>Date of Joining</td><td><%= child.date_of_joining ? new Date(child.date_of_joining).toLocaleDateString() : '—' %></td></tr>
+    <tr><td>School</td><td><%= child.school_name || '—' %></td></tr>
+    <tr><td>Grade / Level</td><td><%= child.grade_level || '—' %></td></tr>
+    <tr><td>Health Notes <span class="badge badge-hidden small">sensitive</span></td><td><%= child.health_notes || '—' %></td></tr>
+  </table>
+</div>
+
+<div class="panel">
+  <h2>Educational Progress</h2>
+  <% if (educationEntries.length === 0) { %>
+    <p class="muted">No entries yet.</p>
+  <% } else { %>
+    <ul class="activity-list">
+      <% educationEntries.forEach(e => { %>
+        <li>
+          <span class="activity-action"><%= e.title %></span>
+          <% if (e.is_donor_visible) { %><span class="badge badge-visible small">donor-visible</span><% } else { %><span class="badge badge-hidden small">internal only</span><% } %>
+          <div class="muted small"><%= new Date(e.entry_date).toLocaleDateString() %></div>
+          <% if (e.description) { %><p><%= e.description %></p><% } %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <details class="add-form-toggle">
+    <summary class="btn btn-secondary btn-sm">+ Add Progress Entry</summary>
+    <form method="POST" action="/children/<%= child.id %>/education" class="stack">
+      <div class="grid-2">
+        <label>Date *
+          <input type="date" name="entry_date" required>
+        </label>
+        <label>Title *
+          <input type="text" name="title" placeholder="e.g. Term 1 Report Card" required>
+        </label>
+      </div>
+      <label>Description
+        <textarea name="description" rows="2"></textarea>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="is_donor_visible" value="1" checked>
+        Safe to show to donors
+      </label>
+      <button type="submit" class="btn btn-primary">Add Entry</button>
+    </form>
+  </details>
+</div>

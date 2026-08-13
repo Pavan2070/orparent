@@ -1,0 +1,29 @@
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1 class="brand-lg">OrParent</h1>
+    <p class="muted">Sign in to manage orphanages, children & funds — or view your donor dashboard.</p>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/login" class="stack">
+      <label>Email
+        <input type="email" name="email" required autofocus>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+
+    <div class="demo-box">
+      <strong>Demo accounts</strong> (seeded)
+      <ul>
+        <li>Admin — admin@orparent.org / Admin@123</li>
+        <li>Operations — ops@orparent.org / Ops@12345</li>
+        <li>Donor — donor@example.com / Donor@123</li>
+      </ul>
+    </div>
+  </div>
+</div>

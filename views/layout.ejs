@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> · OrParent</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/dashboard" class="brand">OrParent</a>
+      <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <% if (currentUser.role === 'admin' || currentUser.role === 'operations') { %>
+          <a href="/orphanages">Orphanages</a>
+          <a href="/children">Children</a>
+        <% } %>
+      </div>
+      <div class="nav-user">
+        <span class="badge role-<%= currentUser.role %>"><%= currentUser.role %></span>
+        <span><%= currentUser.name %></span>
+        <form action="/logout" method="POST" style="display:inline">
+          <button class="link-btn" type="submit">Logout</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <% } %>
+  <main class="container">
+    <%- body %>
+  </main>
+</body>
+</html>
